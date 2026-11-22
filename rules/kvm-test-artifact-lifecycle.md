@@ -1,0 +1,11 @@
+# Ciclo de vida dos artefatos de testes KVM
+
+Aplica-se a qualquer repositório, host, VM ou ambiente onde uma bateria de testes KVM seja executada.
+
+1. **Defina o escopo.** Trate como uma bateria o conjunto completo de verificações exigidas para a entrega atual, incluindo todas as tentativas e correções. Para uma solicitação com vários tickets, a bateria só termina quando todos eles e a validação global solicitada estiverem concluídos.
+2. **Separe cada tentativa.** Use um diretório de execução exclusivo e identificável por tarefa/commit/tentativa. Preserve logs, resultados, evidências, checksums, patches e arquivos de diagnóstico de cada execução; uma nova tentativa nunca sobrescreve a anterior.
+3. **Encerre o guest, preserve os artefatos.** Ao terminar cada execução, desligue e destrua somente a VM descartável e os recursos isolados criados por ela. Mesmo após falha, mantenha os arquivos de diagnóstico. Destruir o guest ativo não autoriza apagar os artefatos da tentativa.
+4. **Falhou? Investigue e repita sem limpar.** Enquanto houver teste falho, finding, investigação, correção, nova execução, revisão ou evidência pendente, não remova diretórios temporários nem resíduos das tentativas. Preserve-os para comparação e diagnóstico.
+5. **Só limpe após a bateria inteira passar.** Faça a limpeza apenas quando todos os testes obrigatórios da solicitação tiverem passado no código final, a evidência tiver sido validada, a revisão estiver limpa e os commits exigidos tiverem sido verificados. Qualquer falha ou resultado não verificável mantém os artefatos.
+6. **Limpeza delimitada e auditável.** Antes de apagar, registre o resultado final, os hashes e a localização da evidência necessária para a revisão/aceitação. Remova apenas diretórios e arquivos temporários criados por essa bateria, com caminhos explícitos e conferidos. Preserve fontes, fixtures, arquivos do usuário, caches compartilhados ou imagens-base reutilizáveis e qualquer evidência cuja retenção ainda seja exigida.
+7. **Feche o ciclo.** Informe quais resíduos foram removidos e quais evidências/caches foram mantidos, com a justificativa. Nunca use uma limpeza ampla que possa alcançar dados fora do diretório exclusivo da bateria.
